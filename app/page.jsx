@@ -36,7 +36,7 @@ export default function Home() {
       <a className="brand" href="#" aria-label="ICD home"><img src="/icd-logo.png" alt="Investigation and case-solving emblem"/></a>
       <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button>
       <nav className={menuOpen?"nav-links open":"nav-links"}>{[{label:"Shop Cases",href:"#cases"},{label:"How It Works",href:"#process"},{label:"Track Order",href:"#tracking"},{label:"Join Community",href:"#community"}].map(x=><a key={x.label} href={x.href} onClick={()=>setMenuOpen(false)}>{x.label}</a>)}</nav>
-      <div className="store-actions"><a className="nav-cta" href="/login">AGENT ACCESS <ArrowUpRight size={15}/></a><button className="cart-trigger" onClick={()=>setCartOpen(true)} aria-label="Open cart"><ShoppingBag size={17}/><span> CART ({cartCount})</span></button></div>
+      <div className="store-actions"><a className="nav-cta" href="/login">AGENT ACCESS <ArrowUpRight size={15}/></a><button className="cart-trigger cart-icon-only" onClick={()=>setCartOpen(true)} aria-label={`Open cart, ${cartCount} items`} title="Open cart"><ShoppingCart size={22}/>{cartCount>0&&<span className="cart-count-badge">{cartCount>9?"9+":cartCount}</span>}</button></div>
     </header>
 
     <section className="hero">
