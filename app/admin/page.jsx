@@ -26,7 +26,7 @@ export default async function AdminPage() {
 
   return <main className="admin-page">
     <header className="admin-topbar">
-      <Link className="auth-brand" href="/"><img src="/icd-logo.png" alt="ICD"/><span><b>ICD</b><small>DIRECTORATE CONTROL</small></span></Link>
+      <Link className="auth-brand" href="/"><img src="/icd-logo.png" alt="ICD"/></Link>
       <div className="admin-user"><span>ADMINISTRATOR</span><strong>{current.codename}</strong><form action="/api/auth/logout" method="post"><button type="submit">SIGN OUT</button></form></div>
     </header>
     <section className="admin-content">
