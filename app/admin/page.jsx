@@ -28,11 +28,10 @@ export default async function AdminPage() {
   return <main className="admin-page">
     <header className="admin-topbar">
       <Link className="auth-brand" href="/"><img src="/icd-logo.png" alt="ICD"/></Link>
-      <div className="admin-user"><span>ADMINISTRATOR</span><strong>{current.codename}</strong><form action="/api/auth/logout" method="post"><button type="submit">SIGN OUT</button></form></div>
+      <div className="admin-user"><span>ADMINISTRATOR ACCESS</span><AdminNavigation /></div>
     </header>
-    <AdminNavigation />
     <section className="admin-content" id="overview">
-      <div className="admin-heading"><div className="auth-eyebrow">SECURE OPERATIONS / OVERVIEW</div><h1>Directorate <em>Command.</em></h1><p>Manage personnel applications, the public case store and customer orders.</p></div>
+      <div className="admin-heading"><div className="auth-eyebrow">SECURE OPERATIONS / OVERVIEW</div><h1>Directorate <em>Command.</em></h1><p>Manage personnel applications, the public case store and customer orders.</p></div><div className="admin-welcome"><div><span>WELCOME BACK</span><strong>Directorate Administrator</strong><p>Your command centre is ready. Review operations and keep the Directorate moving.</p></div><div className="admin-welcome-mark">ICD<span>✦</span></div></div>
       <div className="admin-metrics">
         <article><small>ACTIVE AGENTS</small><strong>{activeCount}</strong></article>
         <article><small>PENDING APPLICATIONS</small><strong>{pendingAgents.length}</strong></article>
