@@ -28,3 +28,35 @@
 @media(max-width:560px){.admin-topbar{min-height:100px;align-items:center}.admin-topbar .admin-emblem-only{width:88px;min-width:88px;height:88px}.admin-topbar .admin-emblem-only img{width:84px;height:84px}}
 /* Ensure dashboard content never relies on low-contrast muted text */
 .admin-heading p,.commerce-title-row p,.admin-agent-meta span,.commerce-product-list article small,.commerce-orders td small,.admin-empty{color:#526158}.admin-table td{color:#293e33}.commerce-form label,.commerce-label{color:#293e33}.commerce-card-heading h3,.commerce-title-row h2{color:#1b3026}
+
+
+/* ACCESSIBILITY PASS — admin dashboard, commerce and embedded review controls */
+.admin-page{background:#f5f2e9;color:#1b3026}
+.admin-topbar,.admin-panel,.admin-metrics article,.commerce-card{background:#fffdf8;color:#1b3026}
+.admin-heading h1,.admin-heading h1 em,.admin-panel-head h2,.commerce-title-row h2,.commerce-card-heading h3{color:#1b3026}
+.admin-heading p,.admin-agent-meta span,.admin-agent-meta small,.admin-empty,.commerce-title-row p,.commerce-help,.admin-help{color:#405247}
+.admin-metrics small,.commerce-kpis article span{color:#526158}
+.admin-metrics strong,.commerce-kpis article b{color:#20382e}
+.admin-count,.commerce-card-heading span,.commerce-card-heading>b,.commerce-product-list article strong{color:#765b2e}
+.admin-table th{color:#765b2e}
+.admin-table td,.admin-table td strong{color:#263f32}
+.admin-table td small,.commerce-product-list article small,.commerce-orders td small{color:#526158}
+.admin-table select,.commerce-orders select{background:#fff;color:#172a20;border:1px solid #bfc8bf}
+.admin-table select option,.commerce-orders select option{background:#fff;color:#172a20}
+.commerce-sidebar{background:#20382e;color:#fffdf8}
+.commerce-sidebar>button{color:#f0f3ee}
+.commerce-sidebar>button.active{color:#f1dba9;background:#315344}
+.commerce-sidebar-note{color:#f1dba9}
+.commerce-sidebar-note small{color:#e2e9e3}
+.commerce-form label,.commerce-label,.product-admin-form label{color:#263f32}
+.commerce-form input,.commerce-form textarea,.commerce-search input,.product-admin-form input,.product-admin-form textarea{background:#fff;color:#172a20;border:1px solid #bfc8bf}
+.commerce-form input::placeholder,.commerce-form textarea::placeholder,.commerce-search input::placeholder,.product-admin-form input::placeholder,.product-admin-form textarea::placeholder{color:#68766d;opacity:1}
+.upload-dropzone{background:#f8f6ef;color:#765b2e;border-color:#a8874b}
+.upload-dropzone span{color:#526158}
+.commerce-primary,.admin-actions button{background:#20382e;color:#fffdf8}
+.admin-actions button.admin-reject{background:#fff1ed;color:#922f27;border-color:#d9aaa2}
+.commerce-message{background:#eff6ee;color:#245333;border-color:#cbdcc8}
+.commerce-error{background:#fff1ed;color:#922f27;border-color:#e8c5bc}
+.admin-footnote{color:#526158}
+.admin-page button:focus-visible,.admin-page a:focus-visible,.admin-page input:focus-visible,.admin-page textarea:focus-visible,.admin-page select:focus-visible{outline:3px solid #a8874b;outline-offset:3px}
+@media(max-width:560px){.admin-user strong{color:#1b3026}.admin-user button{background:#fffdf8;color:#765b2e}}
