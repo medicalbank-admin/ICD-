@@ -8,6 +8,7 @@ datasource db {
 }
 
 enum AgentStatus { PENDING ACTIVE SUSPENDED }
+enum AgentRole { AGENT REVIEWER EDITOR ADMIN }
 enum CaseStatus { DRAFT PUBLISHED ARCHIVED }
 enum CaseDifficulty { BEGINNER INTERMEDIATE ADVANCED EXPERT }
 enum SerialStatus { AVAILABLE ACTIVATED REVOKED }
@@ -23,6 +24,7 @@ model Agent {
   email String @unique
   passwordHash String
   status AgentStatus @default(PENDING)
+  role AgentRole @default(AGENT)
   avatarUrl String?
   bio String? @db.Text
   country String?
