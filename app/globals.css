@@ -423,3 +423,39 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
     outline:none!important;
   }
 }
+
+
+/* ICD detailed case builder and case preview */
+.commerce-section-label{grid-column:1/-1;padding:15px 0 7px;border-bottom:1px solid #d9dfd8;color:#80683e;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.commerce-form select,.commerce-form input,.commerce-form textarea{width:100%;min-width:0;border:1px solid #cbd3cb;background:#fff;color:#20382e;border-radius:4px;padding:12px 13px;font:inherit;font-size:13px;outline:none}
+.commerce-form select:focus,.commerce-form input:focus,.commerce-form textarea:focus{border-color:#9b7a43;box-shadow:0 0 0 3px rgba(155,122,67,.12)}
+.commerce-form textarea{min-height:100px;resize:vertical;line-height:1.65}
+.commerce-form .full{grid-column:1/-1}
+.commerce-form label{display:flex;flex-direction:column;gap:7px;color:#34483d;font-size:10px;font-weight:800;letter-spacing:.65px}
+.commerce-form label input,.commerce-form label textarea,.commerce-form label select{margin-top:0}
+.commerce-secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #aebcaf;background:#fff;color:#20382e;padding:10px 13px;font-size:10px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+.commerce-product-actions{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.commerce-product-actions button{display:inline-flex;align-items:center;gap:5px;border:1px solid #bdc9be;background:#fff;color:#20382e;padding:6px 8px;font-size:9px;font-weight:900;letter-spacing:.5px;cursor:pointer}
+.commerce-product-actions button:hover,.commerce-secondary:hover{background:#20382e;color:#fff}
+.evidence-builder{display:grid;gap:12px}
+.evidence-edit-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:13px;background:#f5f4ed;border:1px solid #deded3}
+.evidence-edit-row>b{align-self:center;color:#20382e;font-size:11px}
+.evidence-edit-row>button{display:flex;align-items:center;gap:5px;border:0;background:transparent;color:#8b4036;font-size:10px;cursor:pointer}
+.evidence-edit-row input,.evidence-edit-row select,.evidence-edit-row textarea{grid-column:1/-1;width:100%;border:1px solid #cbd3cb;background:white;padding:10px;color:#20382e;font:inherit;font-size:12px}
+.evidence-edit-row textarea{min-height:72px}
+.commerce-modal-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(8,20,14,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+.commerce-case-modal{position:relative;width:min(820px,100%);max-height:92vh;overflow:auto;background:#fffdf8;color:#20382e;padding:clamp(22px,4vw,42px);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.commerce-modal-close{position:absolute;right:15px;top:15px;width:40px;height:40px;border:1px solid #d3d8cf;background:#fff;color:#20382e;display:grid;place-items:center;cursor:pointer}
+.commerce-case-modal h2{font-family:Georgia,serif;font-size:clamp(26px,4vw,40px);font-weight:500;margin:16px 48px 12px 0}
+.commerce-case-modal h3{margin:24px 0 8px;color:#82683d;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.commerce-case-modal p{color:#46574c;font-size:13px;line-height:1.8;white-space:pre-wrap}
+.case-modal-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;color:#82683d;font-size:10px;font-weight:800}
+.case-modal-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.case-modal-images img{width:100%;height:150px;object-fit:cover;background:#eee}
+.case-modal-long{padding:15px;background:#f5f3eb;border-left:3px solid #b99a62}
+.case-modal-evidence{padding:13px 0;border-bottom:1px solid #e1e3dc}
+.case-modal-evidence>b{display:block;font-size:12px;color:#20382e}
+.case-modal-evidence small{display:block;margin-top:4px;color:#927344;font-size:9px;font-weight:800}
+.case-modal-evidence p{margin:7px 0}
+.case-modal-evidence a{color:#836638;font-size:10px;font-weight:800}
+@media(max-width:620px){.commerce-modal-backdrop{padding:8px}.commerce-case-modal{max-height:96vh;padding:22px 16px}.evidence-edit-row{grid-template-columns:1fr auto}.commerce-form .full{grid-column:1/-1}}
