@@ -123,3 +123,30 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
 .topbar .menu-toggle svg{stroke:#20382e;stroke-width:2.5}
 .topbar .menu-toggle:hover{background:#edf2ed}
 @media(max-width:650px){.topbar .cart-trigger.cart-icon-only{width:42px;height:42px}.topbar .menu-toggle{width:42px;height:42px}}
+
+
+/* Force the mobile navigation control to remain visibly evergreen on white */
+.storefront .topbar button.menu-toggle,
+.storefront .topbar .menu-toggle{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#183f30!important;
+  background-color:#ffffff!important;
+  border:2px solid #183f30!important;
+  opacity:1!important;
+  visibility:visible!important;
+  box-shadow:0 1px 4px rgba(24,63,48,.12)!important;
+}
+.storefront .topbar button.menu-toggle svg,
+.storefront .topbar .menu-toggle svg,
+.storefront .topbar .menu-toggle svg path,
+.storefront .topbar .menu-toggle svg line{
+  color:#183f30!important;
+  stroke:#183f30!important;
+  opacity:1!important;
+}
+.storefront .topbar button.menu-toggle:active,
+.storefront .topbar button.menu-toggle:hover{
+  background-color:#eaf1eb!important;
+}
