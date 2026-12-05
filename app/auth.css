@@ -13,3 +13,10 @@
 /* Large image-only identity mark on every secure access screen */
 .auth-brand{width:100%;justify-content:center;margin:0 auto 30px;min-height:142px;gap:0}.auth-brand img{display:block;width:136px;height:136px;max-width:100%;object-fit:contain}.auth-card{color:#1b3026}.auth-card h1{color:#1b3026}.auth-intro{color:#4e5d53}.auth-form label{color:#263f32}.auth-form label small{color:#59685e}.auth-form input{color:#172a20;background:#fff;border-color:#c7cec5}.auth-form input::placeholder{color:#78847b;opacity:1}.auth-switch{color:#4e5d53}.auth-back{color:#526157}.auth-eyebrow{color:#765b2e}.status-ticket small{color:#526157}.status-ticket strong{color:#20382e}.status-ticket span{color:#765b2e}
 @media(max-width:560px){.auth-brand{min-height:120px;margin-bottom:24px}.auth-brand img{width:116px;height:116px}}
+
+
+/* Oversized emblem-only identity across all secure account screens */
+.auth-brand.auth-emblem-only{width:100%;min-width:0;min-height:150px;height:auto;justify-content:center;margin:0 auto 28px;padding:0}.auth-brand.auth-emblem-only img{display:block;width:156px;height:156px;max-width:100%;object-fit:contain}.auth-brand.auth-emblem-only:hover{opacity:.92}
+@media(max-width:600px){.auth-brand.auth-emblem-only{min-height:128px;margin-bottom:22px}.auth-brand.auth-emblem-only img{width:132px;height:132px}}
+/* Strong contrast for all account-form text and feedback */
+.auth-card{color:#1b3026}.auth-card h1,.auth-card h2{color:#1b3026}.auth-form label{color:#263e32}.auth-form label small{color:#5d6a60}.auth-switch,.auth-back{color:#4f5d54}.auth-switch a,.auth-back:hover{color:#765a2d}
