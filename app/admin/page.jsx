@@ -47,7 +47,7 @@ export default async function AdminPage() {
       <section className="admin-panel"><div className="admin-panel-head"><div><span className="auth-eyebrow">PERSONNEL / DIRECTORY</span><h2>Recently activated</h2></div></div>
         {recentAgents.length ? <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>AGENT ID</th><th>CODENAME</th><th>ROLE</th><th>JOINED</th></tr></thead><tbody>{recentAgents.map(a=><tr key={a.id}><td>{a.agentCode}</td><td>{a.codename}</td><td>{a.role}</td><td>{a.createdAt.toLocaleDateString("en-GB")}</td></tr>)}</tbody></table></div> : <p className="admin-empty">No active personnel records yet.</p>}
       </section>
-      <p className="admin-footnote">ICD CONTROL SYSTEM · ACCESS EVENTS ARE RECORDED · HANDLE PERSONNEL DATA CONFIDENTIALLY</p>
+      <p className="admin-footnote">ACCESS EVENTS ARE RECORDED · HANDLE PERSONNEL DATA CONFIDENTIALLY</p>
     </section>
   </main>;
 }
