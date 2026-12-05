@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./auth.css";
+import "./admin/admin.css";
 
 export const metadata = {
   title: "ICD | Investigation & Case Directorate",
