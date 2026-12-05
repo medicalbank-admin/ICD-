@@ -1,0 +1,64 @@
+name: Initialize ICD database
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  initialize-database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.DIRECT_URL }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verify database secrets exist
+        shell: bash
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$DIRECT_URL" ]; then
+            echo "DATABASE_URL and DIRECT_URL must both be configured as GitHub Actions secrets."
+            exit 1
+          fi
+
+      - name: Install project dependencies
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
+      - name: Generate the initial migration if missing
+        shell: bash
+        run: |
+          mkdir -p prisma/migrations/0001_init
+          printf 'provider = "postgresql"\n' > prisma/migrations/migration_lock.toml
+          if [ ! -s prisma/migrations/0001_init/migration.sql ]; then
+            npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script --output prisma/migrations/0001_init/migration.sql
+          fi
+
+      - name: Commit migration to main
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prisma/migrations
+          if ! git diff --cached --quiet; then
+            git commit -m "Add initial PostgreSQL database migration"
+            git push origin HEAD:main
+          else
+            echo "Migration files are already committed."
+          fi
+
+      - name: Apply database migration
+        run: npx prisma migrate deploy
