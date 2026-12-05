@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSessionAgent } from "@/lib/security/session";
 import AdminAgentReview from "./AdminAgentReview";
+import AdminStoreManager from "./AdminStoreManager";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export default async function AdminPage() {
   if (current.status !== "ACTIVE") redirect("/pending");
   if (current.role !== "ADMIN") redirect("/portal");
 
-  const [pendingAgents, activeCount, caseCount, verdictCount, orderCount, recentAgents] = await Promise.all([
+  const [pendingAgents, activeCount, caseCount, verdictCount, orderCount, recentAgents, products, recentOrders] = await Promise.all([
     prisma.agent.findMany({ where: { status: "PENDING" }, select: { id: true, agentCode: true, codename: true, fullName: true, email: true, country: true, createdAt: true }, orderBy: { createdAt: "asc" }, take: 50 }),
     prisma.agent.count({ where: { status: "ACTIVE" } }),
     prisma.caseFile.count(),
@@ -38,7 +39,7 @@ export default async function AdminPage() {
       <section className="admin-panel"><div className="admin-panel-head"><div><span className="auth-eyebrow">PERSONNEL / INTAKE</span><h2>Agent applications</h2></div><span className="admin-count">{pendingAgents.length} AWAITING REVIEW</span></div>
         <AdminAgentReview initialAgents={pendingAgents.map(a => ({...a, createdAt:a.createdAt.toISOString()}))}/>
       </section>
-      <section className="admin-panel"><div className="admin-panel-head"><div><span className="auth-eyebrow">PERSONNEL / DIRECTORY</span><h2>Recently activated</h2></div></div>
+      <section className="admin-panel"><div className="admin-panel-head"><div><span className="auth-eyebrow">COMMERCE / STORE CONTROL</span><h2>Case store &amp; orders</h2></div><span className="admin-count">PUBLIC STOREFRONT</span></div><AdminStoreManager initialProducts={products.map(p=>({...p,price:Number(p.price)}))} initialOrders={recentOrders.map(o=>({...o,total:Number(o.total)}))}/></section>\n      <section className="admin-panel"><div className="admin-panel-head"><div><span className="auth-eyebrow">PERSONNEL / DIRECTORY</span><h2>Recently activated</h2></div></div>
         {recentAgents.length ? <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>AGENT ID</th><th>CODENAME</th><th>ROLE</th><th>JOINED</th></tr></thead><tbody>{recentAgents.map(a=><tr key={a.id}><td>{a.agentCode}</td><td>{a.codename}</td><td>{a.role}</td><td>{a.createdAt.toLocaleDateString("en-GB")}</td></tr>)}</tbody></table></div> : <p className="admin-empty">No active personnel records yet.</p>}
       </section>
       <p className="admin-footnote">ICD CONTROL SYSTEM · ACCESS EVENTS ARE RECORDED · HANDLE PERSONNEL DATA CONFIDENTIALLY</p>
