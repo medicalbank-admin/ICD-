@@ -112,3 +112,14 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
 .storefront .checkout-form input::placeholder,.storefront .checkout-form textarea::placeholder{color:#68766d;opacity:1}
 .storefront .checkout-button{background:#20382e;color:#fff}
 .storefront button:focus-visible,.storefront a:focus-visible,.storefront input:focus-visible,.storefront textarea:focus-visible{outline:3px solid #a8874b;outline-offset:3px}
+
+
+/* Header controls: icon-only cart and evergreen hamburger */
+.topbar .cart-trigger.cart-icon-only{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:transparent;border:1px solid #c9d2ca;border-radius:50%;color:#20382e!important}
+.topbar .cart-trigger.cart-icon-only svg{width:22px;height:22px;stroke-width:2}
+.topbar .cart-trigger.cart-icon-only:hover{background:#edf2ed;border-color:#20382e}
+.topbar .cart-trigger.cart-icon-only .cart-count-badge{position:absolute;right:-5px;top:-6px;display:flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#20382e;color:#fff;font-size:10px;font-weight:700;line-height:1}
+.topbar .menu-toggle{color:#20382e!important;background:transparent;border:1px solid #c9d2ca;border-radius:8px;width:44px;height:44px;align-items:center;justify-content:center}
+.topbar .menu-toggle svg{stroke:#20382e;stroke-width:2.5}
+.topbar .menu-toggle:hover{background:#edf2ed}
+@media(max-width:650px){.topbar .cart-trigger.cart-icon-only{width:42px;height:42px}.topbar .menu-toggle{width:42px;height:42px}}
