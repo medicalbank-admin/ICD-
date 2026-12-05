@@ -20,3 +20,26 @@
 @media(max-width:600px){.auth-brand.auth-emblem-only{min-height:128px;margin-bottom:22px}.auth-brand.auth-emblem-only img{width:132px;height:132px}}
 /* Strong contrast for all account-form text and feedback */
 .auth-card{color:#1b3026}.auth-card h1,.auth-card h2{color:#1b3026}.auth-form label{color:#263e32}.auth-form label small{color:#5d6a60}.auth-switch,.auth-back{color:#4f5d54}.auth-switch a,.auth-back:hover{color:#765a2d}
+
+
+/* ACCESSIBILITY PASS — authentication pages */
+.auth-page{color:#1b3026}
+.auth-card{background:#fffdf8;color:#1b3026}
+.auth-card h1,.auth-card h2{color:#1b3026}
+.auth-card h1 em{color:#765b2e}
+.auth-intro,.auth-switch,.auth-back{color:#405247}
+.auth-eyebrow{color:#765b2e}
+.auth-form label{color:#263f32}
+.auth-form label small{color:#526158}
+.auth-form input{background:#fff;color:#172a20;border:1px solid #bfc8bf}
+.auth-form input::placeholder{color:#68766d;opacity:1}
+.auth-form button{background:#20382e;color:#fffdf8}
+.auth-secondary{background:#fffdf8;color:#20382e;border:1px solid #68766d}
+.auth-switch a{color:#765b2e}
+.auth-error{background:#fff1ed;color:#922f27;border-color:#e8c5bc}
+.auth-success{background:#eff6ee;color:#245333;border-color:#cbdcc8}
+.status-ticket{background:#f8f6ef;border-color:#d8d1c3}
+.status-ticket small{color:#526158}
+.status-ticket strong{color:#20382e}
+.status-ticket span{color:#765b2e}
+.auth-card button:focus-visible,.auth-card a:focus-visible,.auth-card input:focus-visible{outline:3px solid #a8874b;outline-offset:3px}
