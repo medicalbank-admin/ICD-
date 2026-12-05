@@ -1,0 +1,2 @@
+ALTER TABLE "Agent" ADD COLUMN "emailVerifiedAt" TIMESTAMP(3), ADD COLUMN "emailVerificationTokenHash" TEXT, ADD COLUMN "emailVerificationExpiresAt" TIMESTAMP(3);
+ALTER TABLE "Order" ADD COLUMN "deliveryMethod" TEXT NOT NULL DEFAULT 'COURIER', ADD COLUMN "paymentMethod" TEXT NOT NULL DEFAULT 'COD', ADD COLUMN "paymentBank" TEXT, ADD COLUMN "paymentAccountTitle" TEXT, ADD COLUMN "paymentAccountNumber" TEXT, ADD COLUMN "paymentReference" TEXT;
