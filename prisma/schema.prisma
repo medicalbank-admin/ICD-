@@ -201,6 +201,7 @@ model Product {
   price Decimal @db.Decimal(10, 2)
   currency String @default("PKR")
   imageUrl String?
+  images Json @default("[]")
   stock Int @default(0)
   caseFileId String? @unique
   caseFile CaseFile? @relation(fields: [caseFileId], references: [id], onDelete: SetNull)
