@@ -459,3 +459,16 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
 .case-modal-evidence p{margin:7px 0}
 .case-modal-evidence a{color:#836638;font-size:10px;font-weight:800}
 @media(max-width:620px){.commerce-modal-backdrop{padding:8px}.commerce-case-modal{max-height:96vh;padding:22px 16px}.evidence-edit-row{grid-template-columns:1fr auto}.commerce-form .full{grid-column:1/-1}}
+
+
+/* Structured professional delivery checkout */
+.checkout-modal{width:min(760px,calc(100vw - 24px));max-height:92vh;overflow:auto;padding:clamp(20px,4vw,38px)}
+.checkout-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.checkout-form .full-field{grid-column:1/-1}
+.checkout-form-section{grid-column:1/-1;margin-top:8px;padding:10px 0 7px;border-bottom:1px solid #d9ded5;color:#8b6d3d;font-size:10px;font-weight:900;letter-spacing:1.3px}
+.checkout-form label{display:flex;flex-direction:column;gap:7px;color:#34483d;font-size:10px;font-weight:800;letter-spacing:.55px}
+.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;min-width:0;padding:12px 13px;border:1px solid #c5cec5;border-radius:3px;background:#fff;color:#172a20;font:inherit;font-size:13px;outline:none}
+.checkout-form textarea{min-height:88px;resize:vertical;line-height:1.6}
+.checkout-form input:focus,.checkout-form textarea:focus,.checkout-form select:focus{border-color:#987541;box-shadow:0 0 0 3px rgba(152,117,65,.12)}
+.checkout-form .checkout-button{min-height:50px;margin-top:5px}
+@media(max-width:560px){.checkout-form{grid-template-columns:1fr;gap:12px}.checkout-form .full-field,.checkout-form-section{grid-column:1}.checkout-modal{max-height:96vh;padding:20px 16px}}
