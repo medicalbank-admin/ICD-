@@ -1,78 +1,74 @@
 "use client";
 
-import { useState } from "react";
-import {
-  ArrowRight, ShieldCheck, LockKeyhole, PackageCheck, Search,
-  Fingerprint, FileSearch, Trophy, ChevronRight, Menu, X,
-  Globe2, BadgeCheck, Eye, Star, ArrowUpRight
-} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, LockKeyhole, PackageCheck, Search, Fingerprint, FileSearch, Trophy, Menu, X, ShoppingBag, ShoppingCart, Plus, Minus, Truck, UserRound, ClipboardList, CheckCircle2 } from "lucide-react";
 
-const cases = [
-  { id: "ICD-CASE-001", title: "The Blackwood Disappearance", type: "COLD CASE", level: "ADVANCED", text: "A vanished heir. A sealed estate. Seven conflicting accounts. Reconstruct the final 48 hours.", art: "estate", stamp: "REOPENED" },
-  { id: "ICD-CASE-002", title: "The Last Transmission", type: "INTELLIGENCE FILE", level: "INTERMEDIATE", text: "An intercepted message was never meant to be decoded. Every symbol leaves a trail.", art: "radio", stamp: "CLASSIFIED" },
-  { id: "ICD-CASE-003", title: "A Study in Red Ledger", type: "FINANCIAL CRIME", level: "EXPERT", text: "A missing ledger, impossible transactions and a witness who remembers too much.", art: "ledger", stamp: "EVIDENCE" }
-];
-
-const steps = [
-  { icon: PackageCheck, n: "01", title: "Secure your case", text: "Receive an official ICD case file, verify its unique serial and unlock your investigation." },
-  { icon: FileSearch, n: "02", title: "Investigate the evidence", text: "Examine documents, photographs, timelines and witness statements. Connect every detail." },
-  { icon: Trophy, n: "03", title: "Submit your verdict", text: "Build your conclusion, support it with evidence and submit it for Directorate review." }
-];
-
-function Seal({ children }) { return <span className="seal">{children}</span>; }
+const money = (value, currency="PKR") => new Intl.NumberFormat("en-PK", { style:"currency", currency, maximumFractionDigits:0 }).format(value || 0);
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const nav = [{ label: "The Directorate", href: "#directorate" }, { label: "Case Files", href: "#cases" }, { label: "The Process", href: "#process" }, { label: "The Archives", href: "#archives" }];
-  return (
-    <main>
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="ICD home"><img src="/icd-logo.png" alt="ICD Investigation & Case Directorate" /><span className="brand-copy"><b>ICD</b><small>INVESTIGATION &amp; CASE DIRECTORATE</small></span></a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>{nav.map(item => <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}</nav>
-        <a className="nav-cta" href="/login">AGENT ACCESS <ArrowUpRight size={15}/></a>
-      </header>
+  const [menuOpen,setMenuOpen]=useState(false);
+  const [cases,setCases]=useState([]);
+  const [loading,setLoading]=useState(true);
+  const [catalogueError,setCatalogueError]=useState("");
+  const [cart,setCart]=useState([]);
+  const [cartOpen,setCartOpen]=useState(false);
+  const [checkoutOpen,setCheckoutOpen]=useState(false);
+  const [customer,setCustomer]=useState({customerName:"",customerEmail:"",customerPhone:"",shippingAddress:"",city:""});
+  const [placing,setPlacing]=useState(false);
+  const [orderResult,setOrderResult]=useState(null);
+  const [orderError,setOrderError]=useState("");
+  const [track,setTrack]=useState({order:"",email:""});
+  const [tracking,setTracking]=useState(false);
+  const [trackedOrder,setTrackedOrder]=useState(null);
+  const [trackError,setTrackError]=useState("");
 
-      <section className="hero">
-        <div className="hero-image" />
-        <div className="hero-shade" />
-        <div className="hero-content">
-          <div className="eyebrow"><span/> DIRECTORATE OPERATIONS <span className="eyebrow-line"/></div>
-          <h1>Every detail<br/>leaves a <em>trace.</em></h1>
-          <p className="hero-lead">The truth is rarely on the surface. Enter a world of evidence, unanswered questions and cases waiting for the right mind.</p>
-          <div className="hero-actions"><a className="button-gold" href="#cases">EXPLORE CASE FILES <ArrowRight size={17}/></a><a className="button-outline" href="#process">HOW IT WORKS</a></div>
-          <div className="hero-foot"><span><ShieldCheck size={16}/> AUTHENTICATED CASE MATERIALS</span><span><LockKeyhole size={15}/> RESTRICTED ACCESS</span></div>
-        </div>
-        <div className="hero-index"><span>FIELD DOSSIER</span><b>001 / 026</b><i/></div>
-      </section>
+  useEffect(()=>{ fetch("/api/store/cases").then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||"Catalogue unavailable");setCases(d.cases||[]);}).catch(e=>setCatalogueError(e.message)).finally(()=>setLoading(false)); },[]);
+  const cartCount=cart.reduce((n,item)=>n+item.quantity,0);
+  const cartTotal=cart.reduce((n,item)=>n+item.price*item.quantity,0);
+  const addToCart=(product)=>{setCart(old=>{const found=old.find(x=>x.id===product.id);if(found)return old.map(x=>x.id===product.id?{...x,quantity:Math.min(x.quantity+1,5)}:x);return [...old,{...product,quantity:1}];});setCartOpen(true);};
+  const changeQty=(id,delta)=>setCart(old=>old.map(x=>x.id===id?{...x,quantity:Math.max(0,Math.min(5,x.quantity+delta))}:x).filter(x=>x.quantity>0));
+  const updateCustomer=(e)=>setCustomer({...customer,[e.target.name]:e.target.value});
+  async function placeOrder(e){e.preventDefault();setPlacing(true);setOrderError("");try{const r=await fetch("/api/store/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...customer,items:cart.map(x=>({id:x.id,quantity:x.quantity}))})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Order could not be placed.");setOrderResult(d.order);setCart([]);setCheckoutOpen(false);setCartOpen(false);setTrack({order:d.order.orderNumber,email:customer.customerEmail});}catch(err){setOrderError(err.message);}finally{setPlacing(false);}}
+  async function trackOrder(e){e.preventDefault();setTracking(true);setTrackError("");setTrackedOrder(null);try{const q=new URLSearchParams(track);const r=await fetch("/api/store/track?"+q.toString());const d=await r.json();if(!r.ok)throw new Error(d.error||"Unable to find order.");setTrackedOrder(d.order);}catch(err){setTrackError(err.message);}finally{setTracking(false);}}
 
-      <section className="cred-strip" id="directorate">
-        <div><Fingerprint/><span><b>UNIQUE AGENT IDENTITY</b><small>Your record. Your reputation.</small></span></div>
-        <div><LockKeyhole/><span><b>VERIFIED CASE ACCESS</b><small>Every file has a key.</small></span></div>
-        <div><FileSearch/><span><b>EVIDENCE-LED INQUIRY</b><small>Nothing without a reason.</small></span></div>
-        <div><Trophy/><span><b>MERIT &amp; RECOGNITION</b><small>Earn your place in history.</small></span></div>
-      </section>
+  return <main className="storefront">
+    <header className="topbar">
+      <a className="brand" href="#" aria-label="ICD home"><img src="/icd-logo.png" alt="ICD Investigation & Case Directorate"/><span className="brand-copy"><b>ICD</b><small>INVESTIGATION &amp; CASE DIRECTORATE</small></span></a>
+      <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button>
+      <nav className={menuOpen?"nav-links open":"nav-links"}>{[{label:"Shop Cases",href:"#cases"},{label:"How It Works",href:"#process"},{label:"Track Order",href:"#tracking"},{label:"Join Community",href:"#community"}].map(x=><a key={x.label} href={x.href} onClick={()=>setMenuOpen(false)}>{x.label}</a>)}</nav>
+      <div className="store-actions"><a className="nav-cta" href="/login">AGENT ACCESS <ArrowUpRight size={15}/></a><button className="cart-trigger" onClick={()=>setCartOpen(true)} aria-label="Open cart"><ShoppingBag size={17}/><span> CART ({cartCount})</span></button></div>
+    </header>
 
-      <section className="section cases-section" id="cases">
-        <div className="section-heading"><div><div className="eyebrow"><span/> THE CASE ARCHIVE</div><h2>Some truths refuse<br/>to stay <em>buried.</em></h2></div><p>Carefully constructed investigations. Tangible evidence. Complex questions. Each case is an invitation to think beyond the obvious.</p></div>
-        <div className="case-grid">{cases.map((c, i) => <article className="case-card" key={c.id}>
-          <div className={"case-art " + c.art}><div className="art-grain"/><span className="file-number">{c.id}</span><Seal>{c.stamp}</Seal><div className="art-object">{i===0 ? <><div className="house-shape"/><div className="moon"/></> : i===1 ? <><div className="radio-shape"/><div className="signal-lines"/></> : <><div className="book-shape"/><div className="ink-mark"/></>}</div><span className="art-caption">DIRECTORATE EVIDENCE UNIT</span></div>
-          <div className="case-info"><div className="case-meta"><span>{c.type}</span><span>{c.level}</span></div><h3>{c.title}</h3><p>{c.text}</p><div className="case-bottom"><span>CASE FILE <b>{String(i+1).padStart(3,"0")}</b></span><span className="locked"><LockKeyhole size={13}/> ACCESS RESTRICTED</span></div></div>
-        </article>)}</div>
-        <div className="archive-note"><span> <Eye size={16}/> </span><p>Case access is granted to verified owners only. Each physical case carries a unique serial number for secure activation.</p><a href="#agent-access">UNDERSTAND ACCESS <ArrowRight size={15}/></a></div>
-      </section>
+    <section className="hero">
+      <div className="hero-image"/><div className="hero-shade"/>
+      <div className="hero-content"><div className="eyebrow"><span/> THE ICD CASE STORE <span className="eyebrow-line"/></div>
+        <h1>Some cases<br/>demand to be <em>solved.</em></h1>
+        <p className="hero-lead">Discover immersive physical investigation cases. Examine the evidence, challenge your reasoning and uncover the truth behind every file.</p>
+        <div className="hero-actions"><a className="button-gold" href="#cases">SHOP CASE FILES <ArrowRight size={17}/></a><a className="button-outline" href="#process">HOW IT WORKS</a></div>
+        <div className="hero-foot"><span><ShieldCheck size={16}/> AUTHENTIC CASE EXPERIENCES</span><span><LockKeyhole size={15}/> SERIAL-VERIFIED ACCESS</span></div>
+      </div><div className="hero-index"><span>THE CASE COLLECTION</span><b>INVESTIGATE / 001</b><i/></div>
+    </section>
 
-      <section className="process-section" id="process"><div className="process-inner">
-        <div className="eyebrow"><span/> THE INVESTIGATIVE METHOD</div><h2>Three stages.<br/><em>One pursuit.</em></h2>
-        <p className="process-intro">An investigation is only as strong as the method behind it. The Directorate gives every agent a clear path from first contact to final finding.</p>
-        <div className="steps">{steps.map(({icon:Icon,n,title,text})=><div className="step" key={n}><div className="step-top"><Icon/><span>{n}</span></div><h3>{title}</h3><p>{text}</p><div className="step-rule"/></div>)}</div>
-      </div></section>
+    <section className="cred-strip"><div><PackageCheck/><span><b>PHYSICAL CASE FILES</b><small>Delivered to your doorstep.</small></span></div><div><LockKeyhole/><span><b>UNIQUE SERIAL ACCESS</b><small>Unlock your digital case.</small></span></div><div><FileSearch/><span><b>EVIDENCE-LED INQUIRY</b><small>Investigate every detail.</small></span></div><div><Trophy/><span><b>AGENT COMMUNITY</b><small>Earn recognition for your work.</small></span></div></section>
 
-      <section className="quote-section" id="archives"><div className="quote-mark">“</div><blockquote>Facts do not cease to exist because they are ignored.</blockquote><p>THE DIRECTORATE PRINCIPLE</p><div className="quote-line"/></section>
+    <section className="section cases-section" id="cases">
+      <div className="section-heading"><div><div className="eyebrow"><span/> THE CASE STORE</div><h2>Choose your next<br/><em>investigation.</em></h2></div><p>Browse the currently available physical case experiences. Every case is designed to reward observation, deduction and evidence-based thinking.</p></div>
+      {loading?<div className="store-empty">Loading the case catalogue…</div>:catalogueError?<div className="store-empty">{catalogueError}</div>:cases.length===0?<div className="store-empty"><ShoppingBag size={30}/><h3>The first cases are being prepared.</h3><p>Our catalogue will display cases here as soon as the Directorate publishes them. Please check back soon.</p></div>:<div className="case-grid">{cases.map((c,i)=><article className="case-card" key={c.id}><div className="case-product-image">{c.imageUrl?<img src={c.imageUrl} alt={c.name}/>:<div className={"product-placeholder placeholder-"+(i%3)}><span>ICD / CASE FILE</span><b>{c.caseFile?.caseCode||c.sku}</b><i>CONFIDENTIAL</i></div>}<span className="product-stock">{c.stock} IN STOCK</span></div><div className="case-info"><div className="case-meta"><span>{c.caseFile?.difficulty||"INVESTIGATION"}</span><span>{c.caseFile?.caseCode||c.sku}</span></div><h3>{c.name}</h3><p>{c.description}</p><div className="product-price">{money(c.price,c.currency)}</div><div className="case-bottom"><span>PHYSICAL CASE</span><button onClick={()=>addToCart(c)}><ShoppingCart size={14}/> ADD TO CART</button></div></div></article>)}</div>}
+      <div className="archive-note"><span><ShieldCheck size={16}/></span><p>Purchasing a physical case does not automatically unlock digital evidence. Activate the unique serial number included with your delivery to access your investigation.</p><a href="#process">LEARN MORE <ArrowRight size={15}/></a></div>
+    </section>
 
-      <section className="agent-section" id="agent-access"><div className="agent-panel"><div className="agent-emblem"><img src="/icd-logo.png" alt="ICD insignia"/></div><div className="agent-copy"><div className="eyebrow"><span/> THE DIRECTORATE AWAITS</div><h2>Your investigation<br/>begins <em>here.</em></h2><p>Establish your agent identity or return to your secure Directorate account. All new applications are reviewed before case access is granted.</p><div className="hero-actions"><a className="button-gold" href="/register">APPLY FOR REGISTRATION <ArrowRight size={16}/></a><a className="button-outline" href="/login">AGENT SIGN IN</a></div></div></div></section>
+    <section className="process-section" id="process"><div className="process-inner"><div className="eyebrow"><span/> FROM ORDER TO INVESTIGATION</div><h2>A case is only<br/>the <em>beginning.</em></h2><p className="process-intro">Your journey from the storefront to the investigation room is designed to be clear, secure and straightforward.</p><div className="steps"><div className="step"><div className="step-top"><ShoppingBag/><span>01</span></div><h3>Order your case</h3><p>Choose an available case, add it to your cart and provide your delivery details at checkout.</p><div className="step-rule"/></div><div className="step"><div className="step-top"><PackageCheck/><span>02</span></div><h3>Receive &amp; activate</h3><p>Receive your physical case and use its unique serial number to activate secure digital access.</p><div className="step-rule"/></div><div className="step"><div className="step-top"><FileSearch/><span>03</span></div><h3>Investigate &amp; solve</h3><p>Study the evidence, submit your verdict and build your reputation within the ICD community.</p><div className="step-rule"/></div></div></div></section>
 
-      <footer className="footer"><div className="footer-main"><div className="footer-brand"><a className="brand" href="#"><img src="/icd-logo.png" alt="ICD insignia"/><span className="brand-copy"><b>ICD</b><small>INVESTIGATION &amp; CASE DIRECTORATE</small></span></a><p>An independent case-solving experience built for curious minds, careful reasoning and the pursuit of truth.</p></div><div className="footer-col"><b>DIRECTORATE</b><a href="#directorate">Our principles</a><a href="#process">How it works</a><a href="#cases">Case archive</a></div><div className="footer-col"><b>AGENTS</b><a href="/login">Agent access</a><a href="/register">Registration</a><a href="#archives">Recognition</a></div><div className="footer-col"><b>INFORMATION</b><a href="#footer-note">Privacy</a><a href="#footer-note">Terms of use</a><a href="mailto:contact@icd-directorate.com">Contact</a></div></div><div className="footer-bottom" id="footer-note"><span>© {new Date().getFullYear()} INVESTIGATION &amp; CASE DIRECTORATE</span><span><Globe2 size={14}/> AN INDEPENDENT FICTIONAL CASE-SOLVING EXPERIENCE</span><span>INVESTIGATE · ANALYSE · DELIVER</span></div></footer>
-    </main>
-  );
+    <section className="tracking-section" id="tracking"><div className="tracking-inner"><div><div className="eyebrow"><span/> ORDER SERVICES</div><h2>Follow your<br/><em>case delivery.</em></h2><p>Already placed an order? Enter the order number and the email address used at checkout to view its latest status.</p></div><div className="tracking-card"><Truck size={27}/><h3>Track an order</h3><form onSubmit={trackOrder}><label>ORDER NUMBER<input required value={track.order} onChange={e=>setTrack({...track,order:e.target.value})} placeholder="ICD-XXXXXXXXXX"/></label><label>EMAIL ADDRESS<input required type="email" value={track.email} onChange={e=>setTrack({...track,email:e.target.value})} placeholder="you@example.com"/></label><button disabled={tracking}>{tracking?"SEARCHING…":"FIND MY ORDER"} <ArrowRight size={15}/></button></form>{trackError&&<p className="store-error">{trackError}</p>}{trackedOrder&&<div className="tracking-result"><b>{trackedOrder.orderNumber}</b><span className="tracking-status">{trackedOrder.status}</span><p>{trackedOrder.items.map(i=>i.product.name+" × "+i.quantity).join(", ")}</p><small>{money(trackedOrder.total,trackedOrder.currency)} · {trackedOrder.city} · {new Date(trackedOrder.createdAt).toLocaleDateString()}</small>{trackedOrder.trackingCode&&<small>TRACKING REFERENCE: {trackedOrder.trackingCode}</small>}</div>}</div></div></section>
+
+    <section className="agent-section" id="community"><div className="agent-panel"><div className="agent-emblem"><img src="/icd-logo.png" alt="ICD insignia"/></div><div className="agent-copy"><div className="eyebrow"><span/> THE ICD COMMUNITY</div><h2>Think deeper.<br/>Become an <em>agent.</em></h2><p>Want to participate beyond purchasing cases? Apply for an agent identity, choose your codename and join a community built around investigation, deduction and recognition. Applications are reviewed by the Directorate.</p><div className="hero-actions"><a className="button-gold" href="/register">CREATE AGENT PROFILE <ArrowRight size={16}/></a><a className="button-outline" href="/login">AGENT SIGN IN</a></div></div></div></section>
+
+    <footer className="footer"><div className="footer-main"><div className="footer-brand"><a className="brand" href="#"><img src="/icd-logo.png" alt="ICD insignia"/><span className="brand-copy"><b>ICD</b><small>INVESTIGATION &amp; CASE DIRECTORATE</small></span></a><p>An independent case-solving experience built for curious minds, careful reasoning and the pursuit of truth.</p></div><div className="footer-col"><b>SHOP</b><a href="#cases">Available cases</a><a href="#tracking">Track an order</a><a href="#process">How it works</a></div><div className="footer-col"><b>COMMUNITY</b><a href="/register">Become an agent</a><a href="/login">Agent access</a><a href="#community">Our community</a></div><div className="footer-col"><b>INFORMATION</b><a href="#footer-note">Privacy</a><a href="#footer-note">Terms of use</a><a href="mailto:contact@icd-directorate.com">Contact</a></div></div><div className="footer-bottom" id="footer-note"><span>© {new Date().getFullYear()} INVESTIGATION &amp; CASE DIRECTORATE</span><span>AN INDEPENDENT FICTIONAL CASE-SOLVING EXPERIENCE</span><span>INVESTIGATE · ANALYSE · DELIVER</span></div></footer>
+
+    {cartOpen&&<div className="store-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setCartOpen(false);}}><aside className="cart-drawer"><div className="drawer-head"><div><span className="eyebrow">YOUR SELECTION</span><h2>Shopping cart</h2></div><button onClick={()=>setCartOpen(false)} aria-label="Close cart"><X/></button></div>{cart.length===0?<p className="store-empty">Your cart is currently empty.</p>:<><div className="cart-lines">{cart.map(item=><div className="cart-line" key={item.id}><div><b>{item.name}</b><small>{money(item.price,item.currency)} each</small><div className="qty-control"><button onClick={()=>changeQty(item.id,-1)}><Minus size={13}/></button><span>{item.quantity}</span><button onClick={()=>changeQty(item.id,1)} disabled={item.quantity>=Math.min(item.stock,5)}><Plus size={13}/></button></div></div><strong>{money(item.price*item.quantity,item.currency)}</strong></div>)}</div><div className="cart-total"><span>SUBTOTAL</span><b>{money(cartTotal,cart[0]?.currency||"PKR")}</b></div><p className="cart-note">Delivery charges, if applicable, will be confirmed by the Directorate.</p><button className="checkout-button" onClick={()=>{setCartOpen(false);setCheckoutOpen(true);}}>PROCEED TO CHECKOUT <ArrowRight size={16}/></button></>}</aside></div>}
+
+    {checkoutOpen&&<div className="store-overlay"><section className="checkout-modal"><div className="drawer-head"><div><span className="eyebrow">SECURE ORDER REQUEST</span><h2>Delivery details</h2></div><button onClick={()=>setCheckoutOpen(false)}><X/></button></div><p className="checkout-summary">{cartCount} case item(s) · {money(cartTotal,cart[0]?.currency||"PKR")}</p><form className="checkout-form" onSubmit={placeOrder}>{[{name:"customerName",label:"FULL NAME",placeholder:"Your full name"},{name:"customerEmail",label:"EMAIL ADDRESS",placeholder:"you@example.com",type:"email"},{name:"customerPhone",label:"PHONE / WHATSAPP",placeholder:"+92…"},{name:"city",label:"CITY",placeholder:"Your city"}].map(f=><label key={f.name}>{f.label}<input required name={f.name} type={f.type||"text"} value={customer[f.name]} onChange={updateCustomer} placeholder={f.placeholder}/></label>)}<label className="full-field">COMPLETE DELIVERY ADDRESS<textarea required name="shippingAddress" value={customer.shippingAddress} onChange={updateCustomer} placeholder="House, street, area and any delivery instructions"/></label>{orderError&&<p className="store-error full-field">{orderError}</p>}<button disabled={placing} className="checkout-button full-field">{placing?"PLACING ORDER…":"PLACE ORDER REQUEST"}</button></form><p className="checkout-footnote">No online payment is collected at this stage. The Directorate will contact you to confirm payment and delivery arrangements.</p></section></div>}
+
+    {orderResult&&<div className="store-overlay"><section className="order-success"><CheckCircle2 size={42}/><span className="eyebrow">ORDER RECEIVED</span><h2>Your case is<br/><em>reserved.</em></h2><p>Your order request has been recorded. Keep these details to track your delivery.</p><div className="order-reference"><small>ORDER NUMBER</small><b>{orderResult.orderNumber}</b><small>TRACKING REFERENCE</small><b>{orderResult.trackingCode}</b><small>ORDER TOTAL</small><b>{money(orderResult.total,orderResult.currency)}</b></div><button className="checkout-button" onClick={()=>{setOrderResult(null);document.getElementById("tracking")?.scrollIntoView({behavior:"smooth"});}}>CONTINUE TO ORDER TRACKING</button></section></div>}
+  </main>;
 }
