@@ -17,7 +17,7 @@ export async function POST(request) {
     await createSession(agent);
     return NextResponse.json({
       message: agent.status === "PENDING" ? "Your registration is awaiting approval." : "Authentication successful.",
-      redirectTo: agent.status === "ACTIVE" ? "/portal" : "/pending",
+      redirectTo: agent.status !== "ACTIVE" ? "/pending" : agent.role === "ADMIN" ? "/admin" : "/portal",
       agent: { agentCode: agent.agentCode, codename: agent.codename, fullName: agent.fullName, status: agent.status, role: agent.role }
     });
   } catch (error) {
