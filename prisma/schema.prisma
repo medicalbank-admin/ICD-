@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AgentStatus { PENDING ACTIVE SUSPENDED }
+enum CaseStatus { DRAFT PUBLISHED ARCHIVED }
+enum CaseDifficulty { BEGINNER INTERMEDIATE ADVANCED EXPERT }
+enum SerialStatus { AVAILABLE ACTIVATED REVOKED }
+enum VerdictStatus { DRAFT SUBMITTED UNDER_REVIEW APPROVED REJECTED }
+enum OrderStatus { PENDING PAID FULFILLED CANCELLED REFUNDED }
+enum AuditAction { CREATE UPDATE DELETE LOGIN LOGOUT SERIAL_ACTIVATION CASE_ACCESS VERDICT_SUBMISSION VERDICT_REVIEW ROLE_CHANGE }
+
+model Agent {
+  id String @id @default(cuid())
+  agentCode String @unique
+  codename String @unique
+  fullName String
+  email String @unique
+  passwordHash String
+  status AgentStatus @default(PENDING)
+  avatarUrl String?
+  bio String? @db.Text
+  country String?
+  totalXp Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  activations CaseActivation[]
+  verdicts Verdict[]
+  achievements AgentAchievement[]
+  orders Order[]
+  auditEvents AuditLog[] @relation("AuditActor")
+  reviewedVerdicts Verdict[] @relation("VerdictReviewer")
+  @@index([status, createdAt])
+}
+
+model CaseFile {
+  id String @id @default(cuid())
+  caseCode String @unique
+  title String
+  slug String @unique
+  summary String @db.Text
+  description String @db.Text
+  difficulty CaseDifficulty
+  status CaseStatus @default(DRAFT)
+  coverImageUrl String?
+  xpReward Int @default(100)
+  publishedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  serials CaseSerial[]
+  evidence Evidence[]
+  activations CaseActivation[]
+  verdicts Verdict[]
+  @@index([status, difficulty])
+}
+
+model CaseSerial {
+  id String @id @default(cuid())
+  serialHash String @unique
+  serialSuffix String
+  status SerialStatus @default(AVAILABLE)
+  caseFileId String
+  caseFile CaseFile @relation(fields: [caseFileId], references: [id], onDelete: Restrict)
+  activation CaseActivation?
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+  @@index([caseFileId, status])
+}
+
+model CaseActivation {
+  id String @id @default(cuid())
+  agentId String
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  caseFileId String
+  caseFile CaseFile @relation(fields: [caseFileId], references: [id], onDelete: Restrict)
+  serialId String @unique
+  serial CaseSerial @relation(fields: [serialId], references: [id], onDelete: Restrict)
+  activatedAt DateTime @default(now())
+  @@unique([agentId, caseFileId])
+  @@index([agentId, activatedAt])
+}
+
+model Evidence {
+  id String @id @default(cuid())
+  caseFileId String
+  caseFile CaseFile @relation(fields: [caseFileId], references: [id], onDelete: Cascade)
+  title String
+  description String @db.Text
+  evidenceType String
+  fileUrl String?
+  sortOrder Int @default(0)
+  isVisible Boolean @default(true)
+  createdAt DateTime @default(now())
+  @@index([caseFileId, sortOrder])
+}
+
+model Verdict {
+  id String @id @default(cuid())
+  agentId String
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  caseFileId String
+  caseFile CaseFile @relation(fields: [caseFileId], references: [id], onDelete: Restrict)
+  conclusion String @db.Text
+  reasoning String @db.Text
+  evidenceLinks Json
+  status VerdictStatus @default(DRAFT)
+  submittedAt DateTime?
+  reviewedAt DateTime?
+  reviewerId String?
+  reviewer Agent? @relation("VerdictReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  reviewNotes String? @db.Text
+  awardedXp Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([caseFileId, status])
+  @@index([agentId, createdAt])
+}
+
+model Achievement {
+  id String @id @default(cuid())
+  code String @unique
+  name String
+  description String @db.Text
+  icon String?
+  xpBonus Int @default(0)
+  agents AgentAchievement[]
+}
+
+model AgentAchievement {
+  id String @id @default(cuid())
+  agentId String
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  achievementId String
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  awardedAt DateTime @default(now())
+  @@unique([agentId, achievementId])
+}
+
+model Product {
+  id String @id @default(cuid())
+  sku String @unique
+  name String
+  description String @db.Text
+  price Decimal @db.Decimal(10, 2)
+  currency String @default("PKR")
+  imageUrl String?
+  stock Int @default(0)
+  isActive Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orderItems OrderItem[]
+}
+
+model Order {
+  id String @id @default(cuid())
+  orderNumber String @unique
+  agentId String
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Restrict)
+  status OrderStatus @default(PENDING)
+  total Decimal @db.Decimal(10, 2)
+  currency String @default("PKR")
+  notes String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  items OrderItem[]
+  @@index([agentId, status])
+}
+
+model OrderItem {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity Int
+  unitPrice Decimal @db.Decimal(10, 2)
+}
+
+model AuditLog {
+  id String @id @default(cuid())
+  actorId String?
+  actor Agent? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  action AuditAction
+  entityType String
+  entityId String?
+  ipAddress String?
+  userAgent String?
+  metadata Json?
+  createdAt DateTime @default(now())
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId])
+}
