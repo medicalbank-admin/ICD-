@@ -20,7 +20,7 @@ export default async function AdminPage() {
     prisma.verdict.count(),
     prisma.order.count(),
     prisma.agent.findMany({ where: { status: "ACTIVE" }, select: { id: true, agentCode: true, codename: true, role: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 6 }),
-    prisma.product.findMany({ select: { id: true, sku: true, name: true, price: true, stock: true, isActive: true, imageUrl: true, images: true }, orderBy: { createdAt: "desc" }, take: 30 }),
+    prisma.product.findMany({ include: { caseFile: { include: { evidence: { orderBy: { sortOrder: "asc" } } } } }, orderBy: { createdAt: "desc" }, take: 30 }),
     prisma.order.findMany({ select: { id: true, orderNumber: true, trackingCode: true, customerName: true, customerEmail: true, total: true, status: true }, orderBy: { createdAt: "desc" }, take: 20 })
   ]);
 
