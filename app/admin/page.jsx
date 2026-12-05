@@ -19,7 +19,9 @@ export default async function AdminPage() {
     prisma.caseFile.count(),
     prisma.verdict.count(),
     prisma.order.count(),
-    prisma.agent.findMany({ where: { status: "ACTIVE" }, select: { id: true, agentCode: true, codename: true, role: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 6 })
+    prisma.agent.findMany({ where: { status: "ACTIVE" }, select: { id: true, agentCode: true, codename: true, role: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 6 }),
+    prisma.product.findMany({ select: { id: true, sku: true, name: true, price: true, stock: true, isActive: true }, orderBy: { createdAt: "desc" }, take: 30 }),
+    prisma.order.findMany({ select: { id: true, orderNumber: true, trackingCode: true, customerName: true, customerEmail: true, total: true, status: true }, orderBy: { createdAt: "desc" }, take: 20 })
   ]);
 
   return <main className="admin-page">
@@ -28,7 +30,7 @@ export default async function AdminPage() {
       <div className="admin-user"><span>ADMINISTRATOR</span><strong>{current.codename}</strong><form action="/api/auth/logout" method="post"><button type="submit">SIGN OUT</button></form></div>
     </header>
     <section className="admin-content">
-      <div className="admin-heading"><div className="auth-eyebrow">SECURE OPERATIONS / OVERVIEW</div><h1>Directorate <em>Command.</em></h1><p>Manage personnel applications and monitor the case programme.</p></div>
+      <div className="admin-heading"><div className="auth-eyebrow">SECURE OPERATIONS / OVERVIEW</div><h1>Directorate <em>Command.</em></h1><p>Manage personnel applications, the public case store and customer orders.</p></div>
       <div className="admin-metrics">
         <article><small>ACTIVE AGENTS</small><strong>{activeCount}</strong></article>
         <article><small>PENDING APPLICATIONS</small><strong>{pendingAgents.length}</strong></article>
@@ -39,7 +41,10 @@ export default async function AdminPage() {
       <section className="admin-panel"><div className="admin-panel-head"><div><span className="auth-eyebrow">PERSONNEL / INTAKE</span><h2>Agent applications</h2></div><span className="admin-count">{pendingAgents.length} AWAITING REVIEW</span></div>
         <AdminAgentReview initialAgents={pendingAgents.map(a => ({...a, createdAt:a.createdAt.toISOString()}))}/>
       </section>
-      <section className="admin-panel"><div className="admin-panel-head"><div><span className="auth-eyebrow">COMMERCE / STORE CONTROL</span><h2>Case store &amp; orders</h2></div><span className="admin-count">PUBLIC STOREFRONT</span></div><AdminStoreManager initialProducts={products.map(p=>({...p,price:Number(p.price)}))} initialOrders={recentOrders.map(o=>({...o,total:Number(o.total)}))}/></section>\n      <section className="admin-panel"><div className="admin-panel-head"><div><span className="auth-eyebrow">PERSONNEL / DIRECTORY</span><h2>Recently activated</h2></div></div>
+      <section className="admin-panel"><div className="admin-panel-head"><div><span className="auth-eyebrow">COMMERCE / STORE CONTROL</span><h2>Case store &amp; orders</h2></div><span className="admin-count">PUBLIC STOREFRONT</span></div>
+        <AdminStoreManager initialProducts={products.map(p=>({...p,price:Number(p.price)}))} initialOrders={recentOrders.map(o=>({...o,total:Number(o.total)}))}/>
+      </section>
+      <section className="admin-panel"><div className="admin-panel-head"><div><span className="auth-eyebrow">PERSONNEL / DIRECTORY</span><h2>Recently activated</h2></div></div>
         {recentAgents.length ? <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>AGENT ID</th><th>CODENAME</th><th>ROLE</th><th>JOINED</th></tr></thead><tbody>{recentAgents.map(a=><tr key={a.id}><td>{a.agentCode}</td><td>{a.codename}</td><td>{a.role}</td><td>{a.createdAt.toLocaleDateString("en-GB")}</td></tr>)}</tbody></table></div> : <p className="admin-empty">No active personnel records yet.</p>}
       </section>
       <p className="admin-footnote">ICD CONTROL SYSTEM · ACCESS EVENTS ARE RECORDED · HANDLE PERSONNEL DATA CONFIDENTIALLY</p>
