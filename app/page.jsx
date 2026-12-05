@@ -23,17 +23,14 @@ function Seal({ children }) { return <span className="seal">{children}</span>; }
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [email, setEmail] = useState("");
-  const [notice, setNotice] = useState("");
   const nav = [{ label: "The Directorate", href: "#directorate" }, { label: "Case Files", href: "#cases" }, { label: "The Process", href: "#process" }, { label: "The Archives", href: "#archives" }];
-  function join(e) { e.preventDefault(); setNotice("Agent registration will open when the secure Directorate portal is activated."); }
   return (
     <main>
       <header className="topbar">
         <a className="brand" href="#" aria-label="ICD home"><img src="/icd-logo.png" alt="ICD Investigation & Case Directorate" /><span className="brand-copy"><b>ICD</b><small>INVESTIGATION &amp; CASE DIRECTORATE</small></span></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>{nav.map(item => <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}</nav>
-        <a className="nav-cta" href="#agent-access">AGENT ACCESS <ArrowUpRight size={15}/></a>
+        <a className="nav-cta" href="/login">AGENT ACCESS <ArrowUpRight size={15}/></a>
       </header>
 
       <section className="hero">
@@ -73,9 +70,9 @@ export default function Home() {
 
       <section className="quote-section" id="archives"><div className="quote-mark">“</div><blockquote>Facts do not cease to exist because they are ignored.</blockquote><p>THE DIRECTORATE PRINCIPLE</p><div className="quote-line"/></section>
 
-      <section className="agent-section" id="agent-access"><div className="agent-panel"><div className="agent-emblem"><img src="/icd-logo.png" alt="ICD insignia"/></div><div className="agent-copy"><div className="eyebrow"><span/> THE DIRECTORATE AWAITS</div><h2>Your investigation<br/>begins <em>here.</em></h2><p>Registration and secure agent access will be available through the Directorate portal. Prepare to establish your identity and claim your first case.</p><form onSubmit={join}><input aria-label="Email address" type="email" placeholder="Your email address" value={email} onChange={e=>setEmail(e.target.value)} required/><button type="submit">REQUEST ACCESS <ArrowRight size={16}/></button></form>{notice && <small className="notice">{notice}</small>}</div></div></section>
+      <section className="agent-section" id="agent-access"><div className="agent-panel"><div className="agent-emblem"><img src="/icd-logo.png" alt="ICD insignia"/></div><div className="agent-copy"><div className="eyebrow"><span/> THE DIRECTORATE AWAITS</div><h2>Your investigation<br/>begins <em>here.</em></h2><p>Establish your agent identity or return to your secure Directorate account. All new applications are reviewed before case access is granted.</p><div className="hero-actions"><a className="button-gold" href="/register">APPLY FOR REGISTRATION <ArrowRight size={16}/></a><a className="button-outline" href="/login">AGENT SIGN IN</a></div></div></div></section>
 
-      <footer className="footer"><div className="footer-main"><div className="footer-brand"><a className="brand" href="#"><img src="/icd-logo.png" alt="ICD insignia"/><span className="brand-copy"><b>ICD</b><small>INVESTIGATION &amp; CASE DIRECTORATE</small></span></a><p>An independent case-solving experience built for curious minds, careful reasoning and the pursuit of truth.</p></div><div className="footer-col"><b>DIRECTORATE</b><a href="#directorate">Our principles</a><a href="#process">How it works</a><a href="#cases">Case archive</a></div><div className="footer-col"><b>AGENTS</b><a href="#agent-access">Agent access</a><a href="#agent-access">Registration</a><a href="#archives">Recognition</a></div><div className="footer-col"><b>INFORMATION</b><a href="#footer-note">Privacy</a><a href="#footer-note">Terms of use</a><a href="mailto:contact@icd-directorate.com">Contact</a></div></div><div className="footer-bottom" id="footer-note"><span>© {new Date().getFullYear()} INVESTIGATION &amp; CASE DIRECTORATE</span><span><Globe2 size={14}/> AN INDEPENDENT FICTIONAL CASE-SOLVING EXPERIENCE</span><span>INVESTIGATE · ANALYSE · DELIVER</span></div></footer>
+      <footer className="footer"><div className="footer-main"><div className="footer-brand"><a className="brand" href="#"><img src="/icd-logo.png" alt="ICD insignia"/><span className="brand-copy"><b>ICD</b><small>INVESTIGATION &amp; CASE DIRECTORATE</small></span></a><p>An independent case-solving experience built for curious minds, careful reasoning and the pursuit of truth.</p></div><div className="footer-col"><b>DIRECTORATE</b><a href="#directorate">Our principles</a><a href="#process">How it works</a><a href="#cases">Case archive</a></div><div className="footer-col"><b>AGENTS</b><a href="/login">Agent access</a><a href="/register">Registration</a><a href="#archives">Recognition</a></div><div className="footer-col"><b>INFORMATION</b><a href="#footer-note">Privacy</a><a href="#footer-note">Terms of use</a><a href="mailto:contact@icd-directorate.com">Contact</a></div></div><div className="footer-bottom" id="footer-note"><span>© {new Date().getFullYear()} INVESTIGATION &amp; CASE DIRECTORATE</span><span><Globe2 size={14}/> AN INDEPENDENT FICTIONAL CASE-SOLVING EXPERIENCE</span><span>INVESTIGATE · ANALYSE · DELIVER</span></div></footer>
     </main>
   );
 }
