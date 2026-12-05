@@ -75,6 +75,9 @@ model Agent {
   status AgentStatus @default(PENDING)
   role AgentRole @default(AGENT)
   avatarUrl String?
+  emailVerifiedAt DateTime?
+  emailVerificationTokenHash String?
+  emailVerificationExpiresAt DateTime?
   bio String? @db.Text
   country String?
   totalXp Int @default(0)
@@ -221,6 +224,12 @@ model Order {
   customerPhone String
   shippingAddress String @db.Text
   city String
+  deliveryMethod String @default("COURIER")
+  paymentMethod String @default("COD")
+  paymentBank String?
+  paymentAccountTitle String?
+  paymentAccountNumber String?
+  paymentReference String?
   trackingCode String? @unique
   status OrderStatus @default(PENDING)
   total Decimal @db.Decimal(10, 2)
