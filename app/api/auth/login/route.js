@@ -13,7 +13,6 @@ export async function POST(request) {
     if (!email || !password) return NextResponse.json({ error: "Enter your email and password." }, { status: 400 });
     const agent = await prisma.agent.findUnique({ where: { email } });
     if (!agent || !(await compare(password, agent.passwordHash))) return NextResponse.json({ error: "Email or password is incorrect." }, { status: 401 });
-    if (!agent.emailVerifiedAt) return NextResponse.json({ error: "Please verify your email address using the link we sent before signing in." }, { status: 403 });
     if (agent.status === "SUSPENDED") return NextResponse.json({ error: "This account is suspended. Contact the Directorate." }, { status: 403 });
     await createSession(agent);
     return NextResponse.json({
