@@ -20,7 +20,7 @@ Import this repository into Vercel and use the default Next.js settings. The pro
 5. Evidence archive and case workspace
 6. Structured verdict submission and review workflow
 7. XP, ranks, achievements, leaderboards and Hall of Fame
-8. Store, orders, administration, permissions and audit history
+8. Store, orders, administration, permissions and audit history. 
 
 ## Important
 The current page is a frontend foundation. Authentication, payment/order processing, serial verification and case data are not yet connected. Do not treat the preview cards as live cases or the access form as a working registration system.
