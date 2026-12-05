@@ -1,17 +1,55 @@
-import {NextResponse} from "next/server";import {hash} from "bcryptjs";import {randomBytes,createHash} from "crypto";import {prisma} from "@/lib/prisma";
-export const runtime="nodejs";const digest=v=>createHash("sha256").update(v).digest("hex");const makeCode=()=>"ICD-"+new Date().getFullYear()+"-"+randomBytes(3).toString("hex").toUpperCase();
-export async function POST(request){try{const b=await request.json(),fullName=String(b.fullName||"").trim(),codename=String(b.codename||"").trim().replace(/\s+/g," "),email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
-if(fullName.length<2||fullName.length>100)return NextResponse.json({error:"Enter your full name."},{status:400});
-if(!/^[a-zA-Z0-9][a-zA-Z0-9 _.-]{2,23}$/.test(codename))return NextResponse.json({error:"Codename must be 3–24 valid characters."},{status:400});
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)return NextResponse.json({error:"Enter a valid email address."},{status:400});
-if(!(password.length>=10&&password.length<=72&&/[a-z]/.test(password)&&/[A-Z]/.test(password)&&/[0-9]/.test(password)&&/[^A-Za-z0-9]/.test(password)))return NextResponse.json({error:"Use 10–72 characters with uppercase, lowercase, a number and a symbol."},{status:400});
-if(!process.env.RESEND_API_KEY||!process.env.EMAIL_FROM)return NextResponse.json({error:"Email verification is not configured yet. Please contact the Directorate."},{status:503});
-const exists=await prisma.agent.findFirst({where:{OR:[{email},{codename:{equals:codename,mode:"insensitive"}}]},select:{email:true,codename:true}});
-if(exists)return NextResponse.json({error:exists.email===email?"An account already uses this email.":"That codename is already taken."},{status:409});
-let agentCode=makeCode();while(await prisma.agent.findUnique({where:{agentCode},select:{id:true}}))agentCode=makeCode();
-const token=randomBytes(32).toString("hex"),agent=await prisma.agent.create({data:{agentCode,codename,fullName,email,passwordHash:await hash(password,12),status:"PENDING",role:"AGENT",emailVerificationTokenHash:digest(token),emailVerificationExpiresAt:new Date(Date.now()+86400000)},select:{id:true,agentCode:true}});
-const verifyUrl=new URL("/api/auth/verify-email?token="+token,request.url).toString();
-const mail=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+process.env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:process.env.EMAIL_FROM,to:[email],subject:"Verify your ICD agent registration",html:`<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:32px;color:#20382e"><h1 style="font-family:Georgia,serif">Verify your email</h1><p>Hello ${fullName.replace(/[<>]/g,"")},</p><p>Confirm this address to complete registration. This link expires in 24 hours.</p><p style="margin:28px 0"><a href="${verifyUrl}" style="background:#17382c;color:white;padding:14px 22px;text-decoration:none">VERIFY EMAIL ADDRESS</a></p><p>If you did not request an account, ignore this email.</p></div>`})});
-if(!mail.ok){await prisma.agent.delete({where:{id:agent.id}});console.error("Verification email failed",await mail.text());return NextResponse.json({error:"We could not send the verification email. Please try again."},{status:502});}
-return NextResponse.json({message:"Registration created. Check your inbox and verify your email before signing in.",agent:{agentCode:agent.agentCode}},{status:201});
-}catch(e){if(e?.code==="P2002")return NextResponse.json({error:"Email, codename or agent ID is already registered."},{status:409});console.error("Registration error",e);return NextResponse.json({error:"Registration could not be completed."},{status:500});}}
+import { NextResponse } from "next/server";
+import { hash } from "bcryptjs";
+import { randomBytes } from "crypto";
+import { prisma } from "@/lib/prisma";
+
+export const runtime = "nodejs";
+const makeCode = () => "ICD-" + new Date().getFullYear() + "-" + randomBytes(3).toString("hex").toUpperCase();
+
+export async function POST(request) {
+  try {
+    const body = await request.json();
+    const fullName = String(body.fullName || "").trim();
+    const codename = String(body.codename || "").trim().replace(/\s+/g, " ");
+    const email = String(body.email || "").trim().toLowerCase();
+    const password = String(body.password || "");
+
+    if (fullName.length < 2 || fullName.length > 100) return NextResponse.json({ error: "Enter your full name." }, { status: 400 });
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9 _.-]{2,23}$/.test(codename)) return NextResponse.json({ error: "Codename must be 3–24 valid characters." }, { status: 400 });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
+    if (!(password.length >= 10 && password.length <= 72 && /[a-z]/.test(password) && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password))) {
+      return NextResponse.json({ error: "Use 10–72 characters with uppercase, lowercase, a number and a symbol." }, { status: 400 });
+    }
+
+    const exists = await prisma.agent.findFirst({
+      where: { OR: [{ email }, { codename: { equals: codename, mode: "insensitive" } }] },
+      select: { email: true, codename: true }
+    });
+    if (exists) return NextResponse.json({ error: exists.email === email ? "An account already uses this email." : "That codename is already taken." }, { status: 409 });
+
+    let agentCode = makeCode();
+    while (await prisma.agent.findUnique({ where: { agentCode }, select: { id: true } })) agentCode = makeCode();
+
+    const agent = await prisma.agent.create({
+      data: {
+        agentCode,
+        codename,
+        fullName,
+        email,
+        passwordHash: await hash(password, 12),
+        status: "PENDING",
+        role: "AGENT"
+      },
+      select: { agentCode: true }
+    });
+
+    return NextResponse.json({
+      message: "Registration submitted successfully. Your account is awaiting Directorate approval.",
+      agent: { agentCode: agent.agentCode }
+    }, { status: 201 });
+  } catch (error) {
+    if (error?.code === "P2002") return NextResponse.json({ error: "Email, codename or agent ID is already registered." }, { status: 409 });
+    console.error("Registration error", error);
+    return NextResponse.json({ error: "Registration could not be completed." }, { status: 500 });
+  }
+}
