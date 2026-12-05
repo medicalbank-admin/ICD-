@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { clearSession } from "@/lib/security/session";
 
-export async function POST() {
+export async function POST(request) {
   await clearSession();
-  return NextResponse.json({ message: "Signed out." });
+  return NextResponse.redirect(new URL("/", request.url), { status: 303 });
 }
