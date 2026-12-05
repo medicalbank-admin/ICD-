@@ -150,3 +150,57 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
 .storefront .topbar button.menu-toggle:hover{
   background-color:#eaf1eb!important;
 }
+
+
+/* Storefront product purchase controls */
+.storefront .case-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.storefront .case-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.storefront .case-bottom .case-actions button{
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:0 14px;
+  border:1px solid #20382e;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.06em;
+  cursor:pointer;
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.storefront .case-bottom .buy-now-button{
+  background:#20382e;
+  color:#fff;
+}
+.storefront .case-bottom .add-cart-button{
+  background:#fffdf8;
+  color:#20382e;
+}
+.storefront .case-bottom .case-actions button:hover:not(:disabled){
+  transform:translateY(-1px);
+  background:#b99a62;
+  border-color:#b99a62;
+  color:#142a22;
+}
+.storefront .case-bottom .case-actions button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+@media(max-width:600px){
+  .storefront .case-bottom{align-items:stretch}
+  .storefront .case-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .storefront .case-bottom .case-actions button{width:100%;padding:0 8px;font-size:9px}
+}
