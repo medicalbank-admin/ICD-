@@ -600,3 +600,21 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
  .admin-page>.admin-topbar .admin-command-nav{top:68px!important;width:min(310px,86vw)!important}
  .admin-page>.admin-topbar~.admin-nav-scrim,.admin-page>.admin-topbar .admin-nav-scrim{top:68px!important;height:calc(100dvh - 68px)!important}
 }
+
+
+/* Agent XP rank and promotion console */
+.agent-rank-card{grid-template-columns:minmax(0,1.5fr) minmax(190px,.7fr)!important}
+.agent-rank-panel{margin-top:16px;padding:14px 15px;background:#20231c;border:1px solid rgba(198,164,91,.25);max-width:520px}
+.agent-rank-title{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e5d5aa;font-size:11px}
+.agent-rank-title span{display:flex;align-items:center;gap:8px;letter-spacing:.4px}
+.agent-rank-title b{font-size:12px;color:#f3e9d3}
+.agent-xp-track{height:6px;margin:12px 0 8px;background:#393a30;border-radius:20px;overflow:hidden}
+.agent-xp-track i{display:block;height:100%;background:linear-gradient(90deg,#9b7940,#e1c47c);border-radius:20px}
+.agent-rank-panel>small{font-size:9px;color:#aaa493}
+.agent-xp-admin{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;margin-top:13px;max-width:520px}
+.agent-xp-admin input,.agent-role-label select{min-width:0;width:100%;height:38px;padding:0 10px;background:#171914;border:1px solid rgba(198,164,91,.25);color:#eee8d9;font-size:10px}
+.agent-xp-admin input:nth-child(2){grid-column:1/-1}
+.agent-xp-admin button{grid-column:1/-1;min-height:38px;display:flex;align-items:center;justify-content:center;gap:8px;background:#b99a5d;color:#171811;border:0;font-size:9px;letter-spacing:1px;cursor:pointer}
+.agent-xp-admin button:disabled{opacity:.45;cursor:not-allowed}
+.agent-role-label{display:flex;flex-direction:column;gap:6px;font-size:8px;letter-spacing:1px;color:#b9aa83}
+@media(max-width:700px){.agent-rank-card{grid-template-columns:1fr!important}.agent-xp-admin{grid-template-columns:90px minmax(0,1fr)}}
