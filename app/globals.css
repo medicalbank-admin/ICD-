@@ -580,3 +580,23 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
 @media(min-width:900px){.admin-topbar{padding-left:5%;padding-right:5%}.admin-command-nav{width:280px!important}.admin-content{margin-left:0}}
 @media(max-width:380px){.admin-topbar{padding-left:14px;padding-right:14px}.admin-topbar .auth-brand img{width:44px;height:44px}.admin-mobile-menu{width:44px;height:44px;min-height:44px;flex-basis:44px}}
 @media(prefers-reduced-motion:reduce){.admin-command-nav{transition:none!important}}
+
+
+/* Final admin header override: keep the hamburger in the actual header row */
+.admin-page>.admin-topbar{height:76px!important;min-height:76px!important;max-height:76px!important;padding:0 20px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;position:sticky!important;top:0!important;z-index:200!important;background:#fffefa!important;border-bottom:1px solid #ded8c8!important;overflow:visible!important}
+.admin-page>.admin-topbar>.auth-brand{height:100%!important;min-height:0!important;max-height:76px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:0 0 auto!important;position:static!important}
+.admin-page>.admin-topbar>.auth-brand img{width:58px!important;height:58px!important;max-height:58px!important;object-fit:contain!important}
+.admin-page>.admin-topbar>.admin-user{height:100%!important;min-height:0!important;margin:0 0 0 auto!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto!important;position:static!important}
+.admin-page>.admin-topbar .admin-mobile-menu{display:flex!important;position:relative!important;inset:auto!important;transform:none!important;margin:0!important;width:46px!important;height:46px!important;min-height:46px!important;flex:0 0 46px!important;align-items:center!important;justify-content:center!important}
+.admin-page>.admin-topbar .admin-command-nav{position:fixed!important;top:76px!important;left:0!important;bottom:0!important;z-index:190!important}
+.admin-page>.admin-topbar .admin-command-nav.is-open{transform:translate3d(0,0,0)!important}
+.admin-page>.admin-topbar~.admin-nav-scrim{z-index:185!important;top:76px!important}
+.admin-page>.admin-topbar .admin-nav-scrim{z-index:185!important;top:76px!important}
+@media(max-width:650px){
+ .admin-page>.admin-topbar{height:68px!important;min-height:68px!important;max-height:68px!important;padding:0 16px!important}
+ .admin-page>.admin-topbar>.auth-brand{height:68px!important;max-height:68px!important}
+ .admin-page>.admin-topbar>.auth-brand img{width:52px!important;height:52px!important;max-height:52px!important}
+ .admin-page>.admin-topbar .admin-mobile-menu{width:44px!important;height:44px!important;min-height:44px!important;flex-basis:44px!important}
+ .admin-page>.admin-topbar .admin-command-nav{top:68px!important;width:min(310px,86vw)!important}
+ .admin-page>.admin-topbar~.admin-nav-scrim,.admin-page>.admin-topbar .admin-nav-scrim{top:68px!important;height:calc(100dvh - 68px)!important}
+}
