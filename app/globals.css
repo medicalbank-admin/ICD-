@@ -553,3 +553,30 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
 .admin-command-nav .admin-nav-sub a:hover{color:var(--gold2)!important}
 @media(max-width:800px){.admin-metrics.admin-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.admin-analytics-head{align-items:flex-start;flex-direction:column}.admin-metrics.admin-analytics-grid{gap:10px}.admin-metric-card{min-height:150px;padding:15px}.admin-metric-card>strong{font-size:38px;margin-top:16px}.admin-metric-top small{font-size:8px;letter-spacing:.8px}.admin-welcome-mark{display:none}}
+
+
+/* Consistent mobile-first administrator navigation */
+.admin-topbar{position:sticky;top:0;z-index:80;min-height:70px;height:70px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#151612;border-bottom:1px solid rgba(198,164,91,.28);gap:14px}
+.admin-topbar .auth-brand{display:flex;align-items:center;min-width:0}
+.admin-topbar .auth-brand img{display:block;width:48px;height:48px;object-fit:contain}
+.admin-user{margin-left:auto;display:flex;align-items:center;gap:0}
+.admin-user>span{display:none}
+.admin-mobile-menu{display:inline-flex!important;position:relative;z-index:91;flex:0 0 46px;width:46px;height:46px;min-height:46px;padding:0;align-items:center;justify-content:center;gap:0;border:1px solid rgba(198,164,91,.65);border-radius:3px;background:#20221b!important;color:#e1c47c!important;box-shadow:0 3px 12px rgba(0,0,0,.12);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.admin-mobile-menu svg{display:block;width:21px;height:21px;stroke-width:1.8}
+.admin-mobile-menu span{display:none}
+.admin-command-nav{position:fixed!important;z-index:90!important;top:70px!important;bottom:0!important;left:0!important;width:min(320px,86vw)!important;padding:25px 18px max(24px,env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain;background:#151612!important;border-right:1px solid rgba(198,164,91,.35)!important;transform:translate3d(-105%,0,0)!important;visibility:hidden;transition:transform .24s ease,visibility .24s ease!important;box-shadow:18px 0 45px rgba(0,0,0,.28)!important}
+.admin-command-nav.is-open{transform:translate3d(0,0,0)!important;visibility:visible}
+.admin-command-nav .admin-nav-group{width:100%;min-height:48px;padding:0 13px!important;display:flex;align-items:center;justify-content:space-between;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:#ddd5c4!important;text-align:left!important}
+.admin-command-nav .admin-nav-group>span{display:flex;align-items:center;gap:12px;color:inherit!important}
+.admin-command-nav .admin-nav-group>svg{color:var(--gold2)!important;transition:transform .2s}
+.admin-command-nav .admin-nav-group>svg.turned{transform:rotate(180deg)}
+.admin-command-nav .admin-nav-group:hover,.admin-command-nav .admin-nav-group:focus-visible{background:#24251f!important;border-color:rgba(198,164,91,.25)!important}
+.admin-command-nav .admin-nav-sub{margin:0 0 9px 17px;padding-left:12px;border-left:1px solid rgba(198,164,91,.3);display:flex;flex-direction:column}
+.admin-command-nav .admin-nav-sub a{min-height:43px;padding:12px 4px;color:#b8b1a2!important;background:transparent!important;font-size:12px}
+.admin-command-nav .admin-nav-sub a:hover{color:var(--gold2)!important}
+.admin-nav-scrim{display:block!important;position:fixed!important;z-index:85!important;inset:70px 0 0!important;width:100%;height:calc(100dvh - 70px);padding:0;margin:0;background:rgba(7,8,6,.58)!important;border:0!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.admin-nav-logout{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.admin-nav-logout button{width:100%;min-height:48px;justify-content:flex-start}
+@media(min-width:900px){.admin-topbar{padding-left:5%;padding-right:5%}.admin-command-nav{width:280px!important}.admin-content{margin-left:0}}
+@media(max-width:380px){.admin-topbar{padding-left:14px;padding-right:14px}.admin-topbar .auth-brand img{width:44px;height:44px}.admin-mobile-menu{width:44px;height:44px;min-height:44px;flex-basis:44px}}
+@media(prefers-reduced-motion:reduce){.admin-command-nav{transition:none!important}}
