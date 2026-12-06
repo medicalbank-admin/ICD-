@@ -16,7 +16,7 @@ Import this repository into Vercel and use the default Next.js settings. The pro
 1. Public site and responsive design system
 2. PostgreSQL database foundation and secure authentication
 3. Agent registration, unique identity and profile
-4. Physical case serial verification and owner-only access
+4. Physical case serial verification and owner-only access.
 5. Evidence archive and case workspace
 6. Structured verdict submission and review workflow
 7. XP, ranks, achievements, leaderboards and Hall of Fame
